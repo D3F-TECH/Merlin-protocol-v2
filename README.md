@@ -48,6 +48,34 @@ Jos IRIS protokolla vol 2 pystyy säilyttämään molemmat tapahtumat ja ratkais
 
 # 2. Arkkitehtuuri
 
+## Protokolla
+
+IRIS-Protocol-v2-toteutus käyttää TCP-yhteyden päällä binääristä viestikehystystä ja JSON-muotoista viestisisältöä
+
+| Ominaisuus | Kuvaus |
+|---|---|
+| Siirtoprotokolla | TCP |
+| Viestikehystys | Binäärinen |
+| Pituusotsake | 4 tavua |
+| Pituuskenttä | 32-bittinen etumerkitön kokonaisluku |
+| Tavujärjestys | Big-endian |
+| Viestisisältö | UTF-8-koodattu JSON |
+| Enimmäisviestikoko | 1 MiB |
+| Viestin rakenne | Binäärinen pituusotsake + JSON-sisältö |
+
+Viestin rakenne:
+
+```text
++---------------------------+
+| Binary Length Header      |
+| 4 bytes (UInt32 BE)       |
++---------------------------+
+| UTF-8 JSON Payload        |
+| Variable length           |
++---------------------------+
+```
+
+
 ## 2.1. Protokollan keskeiset mekanismit
 
 | Ominaisuus | Toteutusperiaate |
@@ -60,6 +88,7 @@ Jos IRIS protokolla vol 2 pystyy säilyttämään molemmat tapahtumat ja ratkais
 | JOIN/PART-käsittely | Kausaalisesti havaittujen JOIN-tapahtumien poistaminen |
 | Konfliktien käsittely | Deterministinen tapahtumien järjestys |
 | Netsplit-palautuminen | Tapahtumahistorioiden yhdistäminen ja tilan uudelleenrakentaminen |
+
 
 
 # 3. IRIS protocol-v2 – testauksen tilanne
